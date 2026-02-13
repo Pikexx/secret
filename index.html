@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>hihi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: 'Pixelify Sans', sans-serif;
+    background: linear-gradient(180deg, #FFB6C1, #ffc2d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* SCREEN TRANSITIONS */
+.screen{
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    position: relative;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.screen.hidden{
+    opacity: 0;
+    transform: translateY(25px);
+    pointer-events: none;
+    position: absolute;
+}
+
+.letterBg{
+    background: #fff0f5;
+    border: 2px solid #ffccd5;
+}
+
+h1{
+    font-size: clamp(20px, 6vw, 26px);
+    margin-bottom: 20px;
+    color: #d62828;
+}
+
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+button{
+    font-family: 'Pixelify Sans', sans-serif;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#yesBtn{
+    background: #ff4d6d;
+    color: white;
+    box-shadow: 0 4px 0 #c9184a;
+}
+
+#yesBtn:active{
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+#noBtn{
+    background: #e9ecef;
+    color: #333;
+    box-shadow: 0 4px 0 #ced4da;
+}
+
+/* NO BUTTON GLITCH */
+@keyframes glitch {
+    0%{transform: scale(1);}
+    25%{transform: scale(0.8) rotate(-5deg);opacity:0;}
+    50%{opacity:0;}
+    100%{transform: scale(1) rotate(0);opacity:1;}
+}
+
+.glitch{
+    animation: glitch 0.4s ease;
+}
+
+.nextBtn{
+    background: #ff4d6d;
+    color: white;
+    width: 100%;
+    margin-top: 25px;
+    box-shadow: 0 4px 0 #c9184a;
+}
+
+.nextBtn:active{
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.secondaryBtn{
+    background: #adb5bd;
+    color: white;
+    box-shadow: 0 4px 0 #868e96;
+    width: 100%;
+}
+
+.secondaryBtn:active{
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.smoothText{
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-align: left;
+    line-height: 1.7;
+    margin-top: 15px;
+    font-size: 15px;
+    color: #4a4a4a;
+}
+
+iframe{
+    width: 100%;
+    height: 152px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* FLOATING HEARTS */
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.6); opacity: 0; }
+}
+
+.floating-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 1.2s ease-out forwards;
+    pointer-events: none;
+}
+
+/* GALLERY */
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.gallery img{
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery img:hover{
+    transform: scale(1.05);
+}
+
+/* IMAGE MODAL */
+#imageModal{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+#imageModal img{
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="questionScreen" class="screen">
+    <h1>Will you be my Valentine my love? ❤️</h1>
+    <div class="buttons">
+        <button id="yesBtn">Yes 😊</button>
+        <button id="noBtn">No 😞</button>
+    </div>
+</div>
+
+<div id="letterScreen" class="screen letterBg hidden">
+    <h1>A Letter For You BABY!</h1>
+    <p class="smoothText">
+    Hey baby, thank you for being here and for saying yes.
+    <br><br>
+    Every moment with you feels calm, warm, and meaningful.
+    You make ordinary days feel special without even trying.
+    And just being able to feel ur presence is always enough.
+    <br><br>
+    I just want you to know that you’re appreciated more than words could ever fully explain. ❤️
+    </p>
+    <button id="toMusic" class="nextBtn">Next ➜</button>
+</div>
+
+<div id="musicScreen" class="screen letterBg hidden">
+    <h1>A Song For You LOVE!</h1>
+    <iframe src="https://open.spotify.com/embed/track/43pylwgg4xpOiQ5oCIi33l"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <p class="smoothText">
+    This song reminds me of you my love, happy conversations, and im always thinking of you.
+    </p>
+    <button id="toVoice" class="nextBtn">Next ➜</button>
+</div>
+
+<div id="voiceScreen" class="screen letterBg hidden">
+    <h1>🎙 A Voice Message</h1>
+
+    <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+        <button id="playVoiceBtn" class="nextBtn">Play 🎧</button>
+        <button id="stopVoiceBtn" class="nextBtn">Stop ⏹</button>
+    </div>
+
+    <audio id="voiceMessage">
+        <source src="hihi.m4a" type="audio/mp4">
+    </audio>
+
+    <button id="toGallery" class="nextBtn">Next ➜</button>
+</div>
+
+<div id="galleryScreen" class="screen letterBg hidden">
+    <h1>FOR YOU BABYY!</h1>
+
+    <p class="smoothText">
+    Baby you deserve everything that I will do for you!
+    Thank you for being my favorite person. 💖
+    </p>
+
+    <!-- Navigation buttons to freely visit other sections -->
+    <div class="buttons" style="flex-wrap: wrap; margin-bottom: 15px;">
+        <button class="secondaryBtn" onclick="showScreen(screens.letter)">💌 Letter</button>
+        <button class="secondaryBtn" onclick="showScreen(screens.music)">🎵 Music</button>
+        <button class="secondaryBtn" onclick="showScreen(screens.voice)">🎙 Voice</button>
+        <button class="secondaryBtn" onclick="showScreen(screens.gallery)">🖼 Gallery</button>
+    </div>
+
+    <div class="gallery">
+        <img src="cat1.jpg">
+        <img src="cat2.jpg">
+        <img src="cat3.jpg">
+        <img src="cat4.jpg">
+        <img src="cat5.jpg">
+        <img src="cat6.jpg">
+    </div>
+</div>
+
+<div id="imageModal">
+    <img id="modalImg">
+</div>
+
+<script>
+let yesSize = 16;
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+const screens = {
+    question: document.getElementById("questionScreen"),
+    letter: document.getElementById("letterScreen"),
+    music: document.getElementById("musicScreen"),
+    voice: document.getElementById("voiceScreen"),
+    gallery: document.getElementById("galleryScreen")
+};
+
+function showScreen(screen){
+    Object.values(screens).forEach(s=>s.classList.add("hidden"));
+    screen.classList.remove("hidden");
+}
+
+noBtn.addEventListener("click",()=>{
+    yesSize+=10;
+    yesBtn.style.fontSize=yesSize+"px";
+    yesBtn.style.padding=(yesSize/1.8)+"px "+yesSize+"px";
+    noBtn.classList.add("glitch");
+    setTimeout(()=>noBtn.classList.remove("glitch"),400);
+});
+
+yesBtn.addEventListener("click",()=>{
+    createHearts();
+    setTimeout(()=>showScreen(screens.letter),300);
+});
+
+document.getElementById("toMusic").onclick=()=>showScreen(screens.music);
+document.getElementById("toVoice").onclick=()=>showScreen(screens.voice);
+
+const voiceMessage = document.getElementById("voiceMessage");
+
+document.getElementById("playVoiceBtn").onclick=()=>{
+    voiceMessage.play();
+    createHearts();
+};
+
+document.getElementById("stopVoiceBtn").onclick=()=>{
+    voiceMessage.pause();
+    voiceMessage.currentTime=0;
+};
+
+document.getElementById("toGallery").onclick=()=>{
+    voiceMessage.pause();
+    voiceMessage.currentTime=0;
+    showScreen(screens.gallery);
+};
+
+const modal=document.getElementById("imageModal");
+const modalImg=document.getElementById("modalImg");
+
+document.querySelectorAll(".gallery img").forEach(img=>{
+    img.onclick=()=>{
+        modal.style.display="flex";
+        modalImg.src=img.src;
+    };
+});
+
+modal.onclick=()=>modal.style.display="none";
+
+function createHearts(){
+    for(let i=0;i<18;i++){
+        const heart=document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.classList.add("floating-heart");
+        heart.style.left=Math.random()*100+"%";
+        heart.style.top=Math.random()*100+"%";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1200);
+    }
+}
+</script>
+
+</body>
+</html>
